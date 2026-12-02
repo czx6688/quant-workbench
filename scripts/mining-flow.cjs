@@ -1,0 +1,60 @@
+const {chromium}=require('playwright');
+const assert=require('node:assert/strict');
+
+(async()=>{
+  const browser=await chromium.launch(process.env.QW_BROWSER_PATH
+    ? {executablePath: process.env.QW_BROWSER_PATH} : {channel:'msedge'});
+  try{
+    const page=await browser.newPage();
+    await page.goto(process.argv[3]);
+    await page.getByLabel('用户名').fill('admin');
+    await page.getByLabel('密码',{exact:true}).fill('123456');
+    await page.getByRole('button',{name:'登录',exact:true}).click();
+    const nav = page.getByRole('navigation');
+    await nav.getByRole('button', {name:'AI 工作台'}).click();
+    await page.getByRole('tab', {name:'模型服务与 Agent'}).click();
+    assert.equal(await page.getByLabel('Provider 类型').inputValue(), '');
+    await page.getByLabel('服务名称').fill('浏览器测试');
+    await page.getByLabel('Provider 类型').selectOption('openai');
+    await page.getByLabel('API Base URL').fill(process.argv[2]);
+    await page.getByRole('button', {name:'保存服务'}).click();
+    await page.getByText('服务已保存', {exact:true}).waitFor();
+    await page.getByRole('button', {name:'查询可用模型'}).click();
+    await page.getByText('可用模型 1 个', {exact:true}).waitFor();
+    await page.getByRole('button', {name:'mining-fixture', exact:true}).click();
+    await page.getByRole('button', {name:'保存服务'}).click();
+    await page.getByText('服务已保存', {exact:true}).waitFor();
+    await page.getByRole('button', {name:'测试已保存配置'}).click();
+    await page.getByText('模型已响应测试请求', {exact:true}).waitFor();
+    await page.getByLabel('因子挖掘模型绑定', {exact:true}).selectOption({label:'浏览器测试 / mining-fixture'});
+    await page.getByText('任务绑定已更新', {exact:true}).waitFor();
+    await nav.getByRole('button',{name:'AI 因子挖掘'}).click();
+    await page.getByRole('textbox',{name:'研究方向',exact:true}).fill('寻找短期反弹因子');
+    await page.getByLabel('生成方式').selectOption('model');
+    await page.getByRole('button',{name:'启动挖掘任务'}).click();
+    await page.getByText('第 1 次',{exact:false}).first().waitFor();
+    await page.getByRole('button',{name:'查看候选'}).click({timeout:100000});
+    await page.getByRole('button',{name:'评价报告'}).click();
+    await page.getByRole('dialog').getByText('完整实验与参数',{exact:true}).click();
+    const report=JSON.parse(await page.getByRole('dialog').locator('pre').innerText());
+    assert.equal(report.report.context.source,'SYNTHETIC DATA');
+    assert(Number.isFinite(report.report.metrics.rank_ic));
+    const coverage=(report.report.metrics.coverage*100).toFixed(2)+'%';
+    await page.getByRole('dialog').getByText('合成行情',{exact:true}).waitFor();
+    await page.getByRole('dialog').getByText(coverage,{exact:true}).waitFor();
+    assert.equal(report.experiment.spec.mode,'model');
+    assert.equal(report.state,'pending');
+    await page.getByRole('dialog').getByRole('button',{name:'Close'}).click();
+    await page.getByRole('button',{name:'审核通过并入库'}).click();
+    await page.getByRole('button',{name:'因子库',exact:true}).click();
+    await page.getByText('合成反转候选 · v1').waitFor();
+    await page.getByRole('button',{name:'带入策略编辑器'}).click();
+    await page.getByRole('heading',{name:'创建策略'}).waitFor();
+    await page.getByLabel('策略名称').fill('已审核反转策略');
+    await page.getByRole('button',{name:'保存策略',exact:true}).click();
+    await page.getByRole('button',{name:'在回测中心使用'}).click();
+    await page.getByRole('button',{name:'开始回测'}).click();
+    await page.getByRole('heading',{name:'运行详情 · 已完成'}).waitFor({timeout:45000});
+    console.log('PASS real browser > create service > discover models > probe > bind mining model > local model fixture > pinned Qlib > review > library > saved strategy > event backtest');
+  }finally{await browser.close();}
+})().catch(e=>{console.error(e);process.exitCode=1;});

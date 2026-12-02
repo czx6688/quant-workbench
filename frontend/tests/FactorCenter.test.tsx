@@ -1,0 +1,65 @@
+import {render,screen,fireEvent,waitFor,within} from '@testing-library/react';
+import {beforeEach,it,expect,vi} from 'vitest';
+import {ConfigProvider} from 'antd';
+import FactorCenter from '../src/features/factors/FactorCenter';
+import {getFactorCatalog,getFactors,saveFactor} from '../src/api/factors';
+vi.mock('../src/api/factors',()=>({getFactorCatalog:vi.fn(),getFactors:vi.fn(),saveFactor:vi.fn()}));
+const saved={id:'a'.repeat(64),factor_id:'one',version:1,created_at:'2026-11-17T00:00:00Z',name:'动量因子',category:'量价',description:'历史收益',code:'def factor(data):\n    return data',parameters:{window:20},parent:null};
+beforeEach(()=>{vi.clearAllMocks();vi.mocked(getFactorCatalog).mockResolvedValue({items:[]});vi.mocked(getFactors).mockResolvedValue({items:[]});vi.mocked(saveFactor).mockResolvedValue(saved);});
+it('saves Python as a draft and preserves the parent when editing a version',async()=>{
+ render(<FactorCenter/>);
+ await screen.findByText('暂无匹配的因子版本。');
+ fireEvent.change(screen.getByLabelText('因子名称'),{target:{value:'动量因子'}});
+ fireEvent.change(screen.getByRole('textbox',{name:'因子分类'}),{target:{value:'量价'}});
+ fireEvent.change(screen.getByLabelText('Python 草稿'),{target:{value:saved.code}});
+ fireEvent.change(screen.getByLabelText('因子参数（JSON 对象）'),{target:{value:'{"window":20}'}});
+ fireEvent.click(screen.getByRole('button',{name:'保存因子草稿'}));
+ await waitFor(()=>expect(saveFactor).toHaveBeenCalledWith(expect.objectContaining({name:'动量因子',code:saved.code,parameters:{window:20},parent:null})));
+ fireEvent.click(await screen.findByRole('button',{name:'载入编辑'}));
+ expect(screen.getByLabelText('Python 草稿')).toHaveValue(saved.code);
+ vi.mocked(saveFactor).mockResolvedValue({...saved,id:'b'.repeat(64),version:2,parent:saved.id});
+ fireEvent.click(screen.getByRole('button',{name:'保存因子草稿'}));
+ await waitFor(()=>expect(saveFactor).toHaveBeenLastCalledWith(expect.objectContaining({parent:saved.id})));
+ expect(await screen.findByText('已保存 动量因子 · v2')).toBeInTheDocument();
+ expect(screen.getByText(/动量因子 · v1/)).toBeInTheDocument();
+ fireEvent.change(screen.getByLabelText('搜索因子'),{target:{value:'不存在'}});
+ expect(screen.getByText('暂无匹配的因子版本。')).toBeInTheDocument();
+});
+it('rejects non-object parameters without sending code to the backend',async()=>{
+ render(<FactorCenter/>);
+ await screen.findByText('暂无匹配的因子版本。');
+ fireEvent.change(screen.getByLabelText('因子名称'),{target:{value:'草稿'}});
+ fireEvent.change(screen.getByLabelText('因子参数（JSON 对象）'),{target:{value:'[]'}});
+ fireEvent.click(screen.getByRole('button',{name:'保存因子草稿'}));
+ expect(await screen.findByText(/因子参数必须是 JSON 对象/)).toBeInTheDocument();
+ expect(saveFactor).not.toHaveBeenCalled();
+});
+
+it('searches across tabs, cancels edits and preserves separate parameter groups', async () => {
+ const momentum = {id:'momentum', name:'N 日涨跌幅', group:'market' as const, category:'动量与趋势',
+  description:'累计收盘收益', unit:'percent', default_lookback:20, min_lookback:1, max_lookback:503, requires_financial:false};
+ vi.mocked(getFactorCatalog).mockResolvedValue({items:[momentum]});
+ vi.mocked(getFactors).mockResolvedValue({items:[saved]});
+ render(<ConfigProvider theme={{token:{motion:false}}}><FactorCenter/></ConfigProvider>);
+ const trigger = screen.getByRole('button',{name:'选择打分因子'});
+ fireEvent.click(trigger);
+ const picker = within(await screen.findByRole('dialog',{name:'选择打分因子'}));
+ fireEvent.click(await picker.findByRole('button',{name:'动量与趋势'}));
+ fireEvent.click(picker.getByRole('button',{name:'N 日涨跌幅'}));
+ fireEvent.change(picker.getByRole('textbox',{name:'搜索因子库'}),{target:{value:'历史收益'}});
+ fireEvent.click(picker.getByRole('button',{name:'动量因子 · v1'}));
+ fireEvent.click(picker.getByRole('button',{name:/取\s*消/}));
+ expect(screen.queryAllByLabelText('因子回看期（交易日）')).toHaveLength(0);
+ fireEvent.click(trigger);
+ fireEvent.click(picker.getByRole('button',{name:'N 日涨跌幅'}));
+ fireEvent.click(picker.getByRole('button',{name:'复制N 日涨跌幅（20 日）'}));
+ fireEvent.click(picker.getByRole('button',{name:'应用选择'}));
+ const windows = screen.getAllByLabelText('因子回看期（交易日）');
+ expect(windows).toHaveLength(2);
+ fireEvent.change(windows[1],{target:{value:'5'}});
+ fireEvent.click(trigger);
+ expect(picker.getByRole('button',{name:'移除N 日涨跌幅（5 日）'})).toBeInTheDocument();
+ fireEvent.click(picker.getByRole('button',{name:'移除N 日涨跌幅（20 日）'}));
+ fireEvent.click(picker.getByRole('button',{name:'应用选择'}));
+ expect(screen.getByLabelText('因子回看期（交易日）')).toHaveValue(5);
+}, 15000);

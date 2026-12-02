@@ -1,0 +1,73 @@
+.auth-screen {
+  display: grid;
+  max-width: none;
+  min-height: 100dvh;
+  align-content: center;
+  justify-items: center;
+  padding: 24px;
+  background:
+    radial-gradient(ellipse at center, #07141f4d, #07141fc9 70%),
+    url("../../assets/workbench-hero.webp") center / cover no-repeat,
+    var(--canvas);
+}
+
+.auth-card {
+  width: min(100%, 420px);
+  padding: clamp(20px, 6vw, 36px);
+  border: 1px solid var(--line-strong);
+  border-radius: 16px;
+  background: linear-gradient(135deg, #153142f5, #0c1d2bf5);
+  box-shadow: 0 22px 70px #020b16be;
+}
+
+.auth-mark {
+  display: inline-grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: #17424f;
+  color: var(--accent);
+  font-weight: 800;
+}
+
+.auth-card h1 {
+  margin: 16px 0 12px;
+  color: var(--text);
+  font-size: 26px;
+}
+
+.auth-fields {
+  display: grid;
+  gap: 14px;
+  padding: 0;
+  margin: 18px 0;
+  border: 0;
+}
+
+.auth-fields label {
+  display: grid;
+  gap: 6px;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.auth-fields input {
+  width: 100%;
+  font-weight: 400;
+}
+
+.auth-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.auth-account-bar {
+  display: flex;
+  flex: 0 0 auto;
+  justify-content: flex-end;
+}
+
+.auth-account-bar .account-trigger { border-radius: 20px; padding-inline: 11px; }

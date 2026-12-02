@@ -1,0 +1,15 @@
+*
+!integrations/
+integrations/*
+!integrations/qlib_adapter/
+!integrations/qlib_adapter/*.py
+!integrations/qlib_adapter/LICENSE.upstream
+!backend/
+backend/*
+!backend/src/
+backend/src/*
+!backend/src/quant_workbench/
+backend/src/quant_workbench/*
+!backend/src/quant_workbench/mining/
+backend/src/quant_workbench/mining/*
+!backend/src/quant_workbench/mining/expression.py

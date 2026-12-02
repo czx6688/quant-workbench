@@ -1,0 +1,5 @@
+*
+!Dockerfile
+!service.py
+!LICENSE.upstream
+!constraints-linux310.txt

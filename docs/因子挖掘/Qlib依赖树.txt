@@ -1,0 +1,376 @@
+pyqlib v0.9.8
+├── cvxpy v1.9.3
+│   ├── clarabel v0.11.1
+│   │   ├── cffi v2.1.1
+│   │   │   └── pycparser v3.12
+│   │   ├── numpy v2.5.5
+│   │   └── scipy v1.18.1
+│   │       └── numpy v2.5.5
+│   ├── highspy v1.16.0
+│   │   └── numpy v2.5.5
+│   ├── numpy v2.5.5
+│   ├── osqp v1.1.3
+│   │   ├── jinja2 v3.1.6
+│   │   │   └── markupsafe v3.0.4
+│   │   ├── joblib v1.6.0
+│   │   │   └── cloudpickle v3.1.3
+│   │   ├── numpy v2.5.5
+│   │   ├── scipy v1.18.1 (*)
+│   │   └── setuptools v84.2.1
+│   ├── qdldl v0.1.9.post1
+│   │   ├── numpy v2.5.5
+│   │   └── scipy v1.18.1 (*)
+│   ├── scipy v1.18.1 (*)
+│   ├── scs v3.3.2
+│   │   ├── numpy v2.5.5
+│   │   └── scipy v1.18.1 (*)
+│   └── sparsediffpy v0.6.1
+│       └── numpy v2.5.5
+├── dill v0.4.1
+├── filelock v3.29.7
+├── fire v0.7.1
+│   └── termcolor v3.3.0
+├── gym v0.26.2
+│   ├── cloudpickle v3.1.3
+│   ├── gym-notices v0.1.0
+│   └── numpy v2.5.5
+├── joblib v1.6.0 (*)
+├── jupyter v1.1.1
+│   ├── ipykernel v7.4.0
+│   │   ├── comm v0.2.3
+│   │   ├── debugpy v1.8.22
+│   │   ├── ipython v9.18.1
+│   │   │   ├── colorama v0.4.6
+│   │   │   ├── ipython-pygments-lexers v1.1.1
+│   │   │   │   └── pygments v2.21.0
+│   │   │   ├── jedi v0.20.1
+│   │   │   │   └── parso v0.8.7
+│   │   │   ├── matplotlib-inline v0.2.2
+│   │   │   │   └── traitlets v5.16.1
+│   │   │   ├── prompt-toolkit v3.0.53
+│   │   │   │   └── wcwidth v0.9.5
+│   │   │   ├── psutil v7.2.2
+│   │   │   ├── pygments v2.21.0
+│   │   │   ├── stack-data v0.6.3
+│   │   │   │   ├── asttokens v3.0.2
+│   │   │   │   ├── executing v2.3.0
+│   │   │   │   └── pure-eval v0.2.4
+│   │   │   └── traitlets v5.16.1
+│   │   ├── jupyter-client v8.10.0
+│   │   │   ├── jupyter-core v5.9.1
+│   │   │   │   ├── platformdirs v4.14.8
+│   │   │   │   └── traitlets v5.16.1
+│   │   │   ├── python-dateutil v4.0.0
+│   │   │   │   └── tzdata v2026.6
+│   │   │   ├── pyzmq v27.3.0
+│   │   │   ├── tornado v6.6.1
+│   │   │   ├── traitlets v5.16.1
+│   │   │   └── typing-extensions v4.16.0
+│   │   ├── jupyter-core v5.9.1 (*)
+│   │   ├── matplotlib-inline v0.2.2 (*)
+│   │   ├── nest-asyncio2 v1.7.4
+│   │   ├── packaging v26.3
+│   │   ├── pyzmq v27.3.0
+│   │   ├── tornado v6.6.1
+│   │   └── traitlets v5.16.1
+│   ├── ipywidgets v8.1.9
+│   │   ├── comm v0.2.3
+│   │   ├── ipython v9.18.1 (*)
+│   │   ├── jupyterlab-widgets v3.0.17
+│   │   ├── traitlets v5.16.1
+│   │   └── widgetsnbextension v4.0.16
+│   ├── jupyter-console v6.6.3
+│   │   ├── ipykernel v7.4.0 (*)
+│   │   ├── ipython v9.18.1 (*)
+│   │   ├── jupyter-client v8.10.0 (*)
+│   │   ├── jupyter-core v5.9.1 (*)
+│   │   ├── prompt-toolkit v3.0.53 (*)
+│   │   ├── pygments v2.21.0
+│   │   ├── pyzmq v27.3.0
+│   │   └── traitlets v5.16.1
+│   ├── jupyterlab v4.6.6
+│   │   ├── async-lru v2.4.0
+│   │   ├── httpx v0.28.1
+│   │   │   ├── anyio v4.16.0
+│   │   │   │   ├── idna v3.20
+│   │   │   │   └── typing-extensions v4.16.0
+│   │   │   ├── certifi v2026.11.20
+│   │   │   ├── httpcore v1.0.9
+│   │   │   │   ├── certifi v2026.11.20
+│   │   │   │   └── h11 v0.16.0
+│   │   │   └── idna v3.20
+│   │   ├── ipykernel v7.4.0 (*)
+│   │   ├── jinja2 v3.1.6 (*)
+│   │   ├── jupyter-builder v1.3.0
+│   │   │   ├── jupyter-core v5.9.1 (*)
+│   │   │   └── traitlets v5.16.1
+│   │   ├── jupyter-core v5.9.1 (*)
+│   │   ├── jupyter-lsp v2.3.1
+│   │   │   └── jupyter-server v2.21.1
+│   │   │       ├── anyio v4.16.0 (*)
+│   │   │       ├── argon2-cffi v25.1.0
+│   │   │       │   └── argon2-cffi-bindings v26.2.0
+│   │   │       │       └── cffi v2.1.1 (*)
+│   │   │       ├── jinja2 v3.1.6 (*)
+│   │   │       ├── jupyter-client v8.10.0 (*)
+│   │   │       ├── jupyter-core v5.9.1 (*)
+│   │   │       ├── jupyter-events v0.12.1
+│   │   │       │   ├── jsonschema v4.26.0
+│   │   │       │   │   ├── attrs v26.1.0
+│   │   │       │   │   ├── jsonschema-specifications v2025.9.1
+│   │   │       │   │   │   └── referencing v0.37.0
+│   │   │       │   │   │       ├── attrs v26.1.0
+│   │   │       │   │   │       ├── rpds-py v2026.9.1
+│   │   │       │   │   │       └── typing-extensions v4.16.0
+│   │   │       │   │   ├── referencing v0.37.0 (*)
+│   │   │       │   │   └── rpds-py v2026.9.1
+│   │   │       │   ├── packaging v26.3
+│   │   │       │   ├── python-json-logger v4.2.0
+│   │   │       │   ├── pyyaml v6.0.4
+│   │   │       │   ├── referencing v0.37.0 (*)
+│   │   │       │   ├── rfc3339-validator v0.1.4
+│   │   │       │   │   └── six v1.17.0
+│   │   │       │   ├── rfc3986-validator v0.1.1
+│   │   │       │   └── traitlets v5.16.1
+│   │   │       ├── jupyter-server-terminals v0.5.4
+│   │   │       │   ├── pywinpty v3.1.2
+│   │   │       │   └── terminado v0.18.1
+│   │   │       │       ├── pywinpty v3.1.2
+│   │   │       │       └── tornado v6.6.1
+│   │   │       ├── nbconvert v7.17.2
+│   │   │       │   ├── beautifulsoup4 v4.15.0
+│   │   │       │   │   ├── soupsieve v4.1.3
+│   │   │       │   │   └── typing-extensions v4.16.0
+│   │   │       │   ├── bleach v6.4.0
+│   │   │       │   │   └── webencodings v0.6.1
+│   │   │       │   ├── defusedxml v0.7.1
+│   │   │       │   ├── jinja2 v3.1.6 (*)
+│   │   │       │   ├── jupyter-core v5.9.1 (*)
+│   │   │       │   ├── jupyterlab-pygments v0.3.0
+│   │   │       │   ├── markupsafe v3.0.4
+│   │   │       │   ├── mistune v3.4.0
+│   │   │       │   ├── nbclient v0.11.0
+│   │   │       │   │   ├── jupyter-client v8.10.0 (*)
+│   │   │       │   │   ├── jupyter-core v5.9.1 (*)
+│   │   │       │   │   ├── nbformat v5.11.1
+│   │   │       │   │   │   ├── fastjsonschema v2.22.3
+│   │   │       │   │   │   ├── jsonschema v4.26.0 (*)
+│   │   │       │   │   │   ├── jupyter-core v5.9.1 (*)
+│   │   │       │   │   │   └── traitlets v5.16.1
+│   │   │       │   │   └── traitlets v5.16.1
+│   │   │       │   ├── nbformat v5.11.1 (*)
+│   │   │       │   ├── packaging v26.3
+│   │   │       │   ├── pandocfilters v1.5.1
+│   │   │       │   ├── pygments v2.21.0
+│   │   │       │   └── traitlets v5.16.1
+│   │   │       ├── nbformat v5.11.1 (*)
+│   │   │       ├── packaging v26.3
+│   │   │       ├── prometheus-client v0.26.0
+│   │   │       ├── pywinpty v3.1.2
+│   │   │       ├── pyzmq v27.3.0
+│   │   │       ├── send2trash v2.2.0
+│   │   │       ├── terminado v0.18.1 (*)
+│   │   │       ├── tornado v6.6.1
+│   │   │       ├── traitlets v5.16.1
+│   │   │       └── websocket-client v1.9.2
+│   │   ├── jupyter-server v2.21.1 (*)
+│   │   ├── jupyterlab-server v2.28.1
+│   │   │   ├── babel v2.18.0
+│   │   │   ├── jinja2 v3.1.6 (*)
+│   │   │   ├── json5 v0.17.3
+│   │   │   ├── jsonschema v4.26.0 (*)
+│   │   │   ├── jupyter-server v2.21.1 (*)
+│   │   │   ├── packaging v26.3
+│   │   │   └── requests v2.34.2
+│   │   │       ├── certifi v2026.11.20
+│   │   │       ├── charset-normalizer v3.5.3
+│   │   │       ├── idna v3.20
+│   │   │       └── urllib3 v2.8.0
+│   │   ├── notebook-shim v0.2.4
+│   │   │   └── jupyter-server v2.21.1 (*)
+│   │   ├── packaging v26.3
+│   │   ├── tornado v6.6.1
+│   │   └── traitlets v5.16.1
+│   ├── nbconvert v7.17.2 (*)
+│   └── notebook v7.6.5
+│       ├── jupyter-builder v1.3.0 (*)
+│       ├── jupyter-server v2.21.1 (*)
+│       ├── jupyterlab v4.6.6 (*)
+│       ├── jupyterlab-server v2.28.1 (*)
+│       ├── notebook-shim v0.2.4 (*)
+│       └── tornado v6.6.1
+├── lightgbm v4.7.0
+│   ├── narwhals v2.29.0
+│   ├── numpy v2.5.5
+│   └── scipy v1.18.1 (*)
+├── loguru v0.8.0
+│   ├── colorama v0.4.6
+│   └── win32-setctime v1.2.1
+├── matplotlib v3.11.2
+│   ├── contourpy v1.4.0
+│   │   └── numpy v2.5.5
+│   ├── cycler v0.12.1
+│   ├── fonttools v4.68.0
+│   ├── kiwisolver v1.5.1
+│   ├── numpy v2.5.5
+│   ├── packaging v26.3
+│   ├── pillow v13.0.0
+│   ├── pyparsing v3.3.3
+│   └── python-dateutil v4.0.0 (*)
+├── mlflow v3.12.0
+│   ├── aiohttp v3.14.5
+│   │   ├── aiohappyeyeballs v2.7.1
+│   │   ├── aiosignal v1.4.0
+│   │   │   ├── frozenlist v1.8.0
+│   │   │   └── typing-extensions v4.16.0
+│   │   ├── attrs v26.1.0
+│   │   ├── frozenlist v1.8.0
+│   │   ├── multidict v7.2.1
+│   │   ├── propcache v0.5.4
+│   │   ├── typing-extensions v4.16.0
+│   │   └── yarl v1.25.1
+│   │       ├── idna v3.20
+│   │       ├── multidict v7.2.1
+│   │       └── propcache v0.5.4
+│   ├── alembic v1.20.1
+│   │   ├── mako v1.4.3
+│   │   │   └── markupsafe v3.0.4
+│   │   ├── sqlalchemy v2.1.9
+│   │   │   └── typing-extensions v4.16.0
+│   │   └── typing-extensions v4.16.0
+│   ├── cryptography v46.0.7
+│   │   └── cffi v2.1.1 (*)
+│   ├── docker v7.2.0
+│   │   ├── pywin32 v312
+│   │   ├── requests v2.34.2 (*)
+│   │   └── urllib3 v2.8.0
+│   ├── flask v3.1.3
+│   │   ├── blinker v1.9.0
+│   │   ├── click v8.5.1
+│   │   ├── itsdangerous v2.2.0
+│   │   ├── jinja2 v3.1.6 (*)
+│   │   ├── markupsafe v3.0.4
+│   │   └── werkzeug v3.1.9
+│   │       └── markupsafe v3.0.4
+│   ├── flask-cors v6.0.5
+│   │   ├── flask v3.1.3 (*)
+│   │   └── werkzeug v3.1.9 (*)
+│   ├── graphene v3.4
+│   │   ├── graphql-core v3.2.14
+│   │   ├── graphql-relay v3.2.0
+│   │   │   └── graphql-core v3.2.14
+│   │   └── typing-extensions v4.16.0
+│   ├── huey v2.6.0
+│   ├── matplotlib v3.11.2 (*)
+│   ├── mlflow-skinny v3.12.0
+│   │   ├── cachetools v7.3.3
+│   │   ├── click v8.5.1
+│   │   ├── cloudpickle v3.1.3
+│   │   ├── databricks-sdk v0.170.0
+│   │   │   ├── certifi v2026.11.20
+│   │   │   ├── google-auth v2.63.1
+│   │   │   │   ├── cryptography v46.0.7 (*)
+│   │   │   │   └── pyasn1-modules v0.4.2
+│   │   │   │       └── pyasn1 v0.6.5
+│   │   │   ├── protobuf v7.36.2
+│   │   │   ├── requests v2.34.2 (*)
+│   │   │   └── urllib3 v2.8.0
+│   │   ├── fastapi v0.163.2
+│   │   │   ├── annotated-doc v0.0.7
+│   │   │   ├── anyio v4.16.0 (*)
+│   │   │   ├── opentelemetry-api v1.45.2
+│   │   │   │   └── typing-extensions v4.16.0
+│   │   │   ├── pydantic v2.14.4
+│   │   │   │   ├── annotated-types v0.8.0
+│   │   │   │   ├── pydantic-core v2.50.5
+│   │   │   │   │   └── typing-extensions v4.16.0
+│   │   │   │   ├── typing-extensions v4.16.0
+│   │   │   │   └── typing-inspection v0.4.5
+│   │   │   │       └── typing-extensions v4.16.0
+│   │   │   ├── starlette v0.52.1
+│   │   │   │   ├── anyio v4.16.0 (*)
+│   │   │   │   └── typing-extensions v4.16.0
+│   │   │   ├── typing-extensions v4.16.0
+│   │   │   └── typing-inspection v0.4.5 (*)
+│   │   ├── gitpython v3.2.1
+│   │   │   └── gitdb v4.0.12
+│   │   │       └── smmap v5.0.3
+│   │   ├── importlib-metadata v9.1.0
+│   │   │   └── zipp v4.1.2
+│   │   ├── opentelemetry-api v1.45.2 (*)
+│   │   ├── opentelemetry-proto v1.45.2
+│   │   │   └── protobuf v7.36.2
+│   │   ├── opentelemetry-sdk v1.45.2
+│   │   │   ├── opentelemetry-api v1.45.2 (*)
+│   │   │   ├── opentelemetry-semantic-conventions v0.66b2
+│   │   │   │   ├── opentelemetry-api v1.45.2 (*)
+│   │   │   │   └── typing-extensions v4.16.0
+│   │   │   └── typing-extensions v4.16.0
+│   │   ├── packaging v26.3
+│   │   ├── protobuf v7.36.2
+│   │   ├── pydantic v2.14.4 (*)
+│   │   ├── python-dotenv v1.2.4
+│   │   ├── pyyaml v6.0.4
+│   │   ├── requests v2.34.2 (*)
+│   │   ├── sqlparse v0.6.1
+│   │   ├── starlette v0.52.1 (*)
+│   │   ├── typing-extensions v4.16.0
+│   │   └── uvicorn v0.54.0
+│   │       ├── click v8.5.1
+│   │       └── h11 v0.16.0
+│   ├── mlflow-tracing v3.12.0
+│   │   ├── cachetools v7.3.3
+│   │   ├── databricks-sdk v0.170.0 (*)
+│   │   ├── opentelemetry-api v1.45.2 (*)
+│   │   ├── opentelemetry-proto v1.45.2 (*)
+│   │   ├── opentelemetry-sdk v1.45.2 (*)
+│   │   ├── packaging v26.3
+│   │   ├── protobuf v7.36.2
+│   │   └── pydantic v2.14.4 (*)
+│   ├── numpy v2.5.5
+│   ├── pandas v2.3.3
+│   │   ├── numpy v2.5.5
+│   │   ├── python-dateutil v4.0.0 (*)
+│   │   ├── pytz v2026.6
+│   │   └── tzdata v2026.6
+│   ├── pyarrow v23.0.1
+│   ├── scikit-learn v1.9.1
+│   │   ├── joblib v1.6.0 (*)
+│   │   ├── narwhals v2.29.0
+│   │   ├── numpy v2.5.5
+│   │   ├── scipy v1.18.1 (*)
+│   │   └── threadpoolctl v3.8.0
+│   ├── scipy v1.18.1 (*)
+│   ├── skops v0.16.0
+│   │   ├── numpy v2.5.5
+│   │   ├── packaging v26.3
+│   │   ├── prettytable v3.19.0
+│   │   │   └── wcwidth v0.9.5
+│   │   ├── scikit-learn v1.9.1 (*)
+│   │   └── scipy v1.18.1 (*)
+│   ├── sqlalchemy v2.1.9 (*)
+│   └── waitress v3.0.2
+├── nbconvert v7.17.2 (*)
+├── numpy v2.5.5
+├── pandas v2.3.3 (*)
+├── pyarrow v23.0.1
+├── pydantic-settings v2.16.3
+│   ├── pydantic v2.14.4 (*)
+│   ├── python-dotenv v1.2.4
+│   ├── typing-extensions v4.16.0
+│   └── typing-inspection v0.4.5 (*)
+├── pymongo v4.20.1
+│   └── dnspython v2.9.2
+├── python-redis-lock v4.0.1
+│   └── redis v8.2.0
+├── pyyaml v6.0.4
+├── redis v8.2.0
+├── ruamel-yaml v0.19.1
+├── setuptools-scm v10.3.4
+│   ├── packaging v26.3
+│   ├── setuptools v84.2.1
+│   └── vcs-versioning v2.6.0
+│       └── packaging v26.3
+└── tqdm v4.70.1
+    └── colorama v0.4.6
+(*) Package tree already displayed
