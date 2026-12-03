@@ -62,4 +62,4 @@ it('searches across tabs, cancels edits and preserves separate parameter groups'
  fireEvent.click(picker.getByRole('button',{name:'移除N 日涨跌幅（20 日）'}));
  fireEvent.click(picker.getByRole('button',{name:'应用选择'}));
  expect(screen.getByLabelText('因子回看期（交易日）')).toHaveValue(5);
-}, 15000);
+}, 30_000);

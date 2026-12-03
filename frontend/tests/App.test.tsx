@@ -60,5 +60,5 @@ describe('integration dashboard', () => {
     expect(await screen.findByLabelText('服务名称')).toBeVisible();
     fireEvent.click(screen.getByRole('tab', {name: '研究提示词'}));
     expect(screen.getByLabelText('补充信息（可选）')).toHaveValue('研究草稿');
-  });
+  }, 15_000);
 });

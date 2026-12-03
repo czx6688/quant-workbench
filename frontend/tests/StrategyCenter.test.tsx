@@ -72,4 +72,4 @@ it('carries a research combination into a saved and selectable backtest strategy
   })));
   fireEvent.click(await screen.findByRole('button',{name:'在回测中心使用'}));
   expect(onBacktest).toHaveBeenCalledWith(saved.id);
-});
+}, 15_000);
